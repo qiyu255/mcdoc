@@ -1,0 +1,572 @@
+[
+    {
+        "项目":"组装机 1",
+        "配方类型": "assembler",
+        "电路": "1号",
+        "输入白名单": "",
+        "输入黑名单": "processor control_circuit suprachronal electronic_circuit vacuum_tube circuit_resonatic nand_chip integrated_circuit assembly computer mainframe",
+        "输出白名单": "",
+        "输出黑名单": "regulator fence lamp emitter target_hatch source_hatch conveyor vacuum_tube",
+        "备注": ""
+    },
+    {
+        "项目":"组装机 4",
+        "配方类型": "assembler",
+        "编程电路": "4号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "lamp target_hatch source_hatch crafting_table",
+        "备注": ""
+    },
+    {
+        "项目":"组装机 6",
+        "配方类型": "assembler",
+        "编程电路": "6号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "lamp target_hatch source_hatch door banner fishbig",
+        "备注": ""
+    },
+    {
+        "项目":"组装机 8",
+        "配方类型": "assembler",
+        "编程电路": "8号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "lamp target_hatch source_hatch chest furnace",
+        "备注": ""
+    },
+    {
+        "项目":"组装机 能源仓",
+        "配方类型": "assembler",
+        "编程电路": "0号",
+        "输入白名单": "energy_input_hatch",
+        "输入黑名单": "",
+        "输出白名单": "energy_input_hatch substation_input_hatch",
+        "输出黑名单": "net wireless",
+        "备注": ""
+    },
+    {
+        "项目":"压模器 转子",
+        "配方类型": "extruder",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:rotor_extruder_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"压模器 螺栓",
+        "配方类型": "extruder",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:bolt_extruder_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"压模器 小型齿轮",
+        "配方类型": "extruder",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:small_gear_extruder_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"压模器 齿轮",
+        "配方类型": "extruder",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:gear_extruder_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"压模器 长杆",
+        "配方类型": "extruder",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:long_rod_extruder_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"压模器 环",
+        "配方类型": "extruder",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:ring_extruder_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"压模器 微型管道",
+        "配方类型": "extruder",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:tiny_pipe_extruder_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"压模器 小型管道",
+        "配方类型": "extruder",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:small_pipe_extruder_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"压模器 普通管道",
+        "配方类型": "extruder",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:normal_pipe_extruder_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"压模器 大型管道",
+        "配方类型": "extruder",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:large_pipe_extruder_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"压模器 巨型管道",
+        "配方类型": "extruder",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:huge_pipe_extruder_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"车床 ",
+        "配方类型": "lathe",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "sgjourney gem",
+        "输出白名单": "",
+        "输出黑名单": "bowl stick lens",
+        "备注": ""
+    },
+    {
+        "项目":"卷板机 单板",
+        "配方类型": "bender",
+        "编程电路": "1号",
+        "输入白名单": "ingot",
+        "输入黑名单": "",
+        "输出白名单": "plate",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"卷板机 弹簧",
+        "配方类型": "bender",
+        "编程电路": "1号",
+        "输入白名单": "rod",
+        "输入黑名单": "",
+        "输出白名单": "spring",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"卷板机 双层板",
+        "配方类型": "bender",
+        "编程电路": "2号",
+        "输入白名单": "ingot",
+        "输入黑名单": "",
+        "输出白名单": "double",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"卷板机 致密板",
+        "配方类型": "bender",
+        "编程电路": "9号",
+        "输入白名单": "ingot",
+        "输入黑名单": "",
+        "输出白名单": "dense",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"卷板机 箔",
+        "配方类型": "bender",
+        "编程电路": "10号",
+        "输入白名单": "ingot",
+        "输入黑名单": "",
+        "输出白名单": "foil",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"线材轧机 1X线缆",
+        "配方类型": "wiremill",
+        "编程电路": "1号",
+        "输入白名单": "ingot",
+        "输入黑名单": "",
+        "输出白名单": "single",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"线材轧机 2X线缆",
+        "配方类型": "wiremill",
+        "编程电路": "2号",
+        "输入白名单": "ingot",
+        "输入黑名单": "",
+        "输出白名单": "double",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"线材轧机 4X线缆",
+        "配方类型": "wiremill",
+        "编程电路": "4号",
+        "输入白名单": "ingot",
+        "输入黑名单": "",
+        "输出白名单": "quadruple",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"线材轧机 8X线缆",
+        "配方类型": "wiremill",
+        "编程电路": "8号",
+        "输入白名单": "ingot",
+        "输入黑名单": "",
+        "输出白名单": "octal",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"线材轧机 16X线缆",
+        "配方类型": "wiremill",
+        "编程电路": "16号",
+        "输入白名单": "ingot",
+        "输入黑名单": "",
+        "输出白名单": "hex",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"线材轧机 细导线",
+        "配方类型": "wiremill",
+        "编程电路": "0号",
+        "输入白名单": "ingot",
+        "输入黑名单": "",
+        "输出白名单": "fine",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"合金冶炼炉 熔融液体",
+        "配方类型": "alloy_blast_smelter",
+        "编程电路": "1-10号",
+        "输入白名单": "←这里1~10是没有保护气的，11~20含有保护气",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": "生成样板前删除所有电炉、搅拌机、电力高炉、冷冻机、提取机中的合金相关样板"
+    },
+    {
+        "项目":"真空冷冻机 锭",
+        "配方类型": "vacuum_freezer",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:ingot_casting_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": "有了合金冶炼炉再用，用之前把所有真空冷冻机的锭样板删除"
+    },
+    {
+        "项目":"反熵冷凝 锭",
+        "配方类型": "antientropy_condensation",
+        "编程电路": "0号",
+        "输入白名单": "gtceu:ingot_casting_mold",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": "删除上面的所有样板"
+    },
+    {
+        "项目":"提取机 锭",
+        "配方类型": "extractor",
+        "编程电路": "0号",
+        "输入白名单": "ingot/dust",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": "ingot,dust。锭和粉二选一"
+    },
+    {
+        "项目":"装配线 ",
+        "配方类型": "assembly_line",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": "注意，只有私活包，且选择紫色药丸的玩家才能使用！！！"
+    },
+    {
+        "项目":"粒子对撞 流体",
+        "配方类型": "super_particle_collider",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"超维度搅拌 ",
+        "配方类型": "dimensionally_transcendent_mixer",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": "部分配方有催化剂，自行修改"
+    },
+    {
+        "项目":"部件装配线 力场发生器",
+        "配方类型": "component_assembly_line",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "field",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"部件装配线 马达",
+        "配方类型": "component_assembly_line",
+        "编程电路": "1号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "motor",
+        "输出黑名单": "",
+        "备注": "不包含LUV以下"
+    },
+    {
+        "项目":"部件装配线 电力活塞",
+        "配方类型": "component_assembly_line",
+        "编程电路": "0号、2号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "piston",
+        "输出黑名单": "",
+        "备注": "0号为LUV以下 可以考虑不写"
+    },
+    {
+        "项目":"部件装配线 电动泵",
+        "配方类型": "component_assembly_line",
+        "编程电路": "3号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "pump",
+        "输出黑名单": "",
+        "备注": "不包含LUV以下"
+    },
+    {
+        "项目":"部件装配线 机械臂",
+        "配方类型": "component_assembly_line",
+        "编程电路": "0号、4号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "arm",
+        "输出黑名单": "",
+        "备注": "0号为LUV以下 可以考虑不写"
+    },
+    {
+        "项目":"部件装配线 传送带",
+        "配方类型": "component_assembly_line",
+        "编程电路": "5号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "module",
+        "输出黑名单": "",
+        "备注": "不包含LUV以下"
+    },
+    {
+        "项目":"部件装配线 发射器",
+        "配方类型": "component_assembly_line",
+        "编程电路": "0号、6号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "emitter",
+        "输出黑名单": "",
+        "备注": "0号为LUV以下 可以考虑不写"
+    },
+    {
+        "项目":"部件装配线 传感器",
+        "配方类型": "component_assembly_line",
+        "编程电路": "0号、7号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "sensor",
+        "输出黑名单": "",
+        "备注": "0号为LUV以下 可以考虑不写"
+    },
+    {
+        "项目":"太空组装 ",
+        "配方类型": "assembler_module",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"超时空装配线 超时空",
+        "配方类型": "suprachronal_assembly_line",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "suprachronal fishbig module",
+        "备注": "没有超时空电路，鱼大部件，撕裂模块，等配方"
+    },
+    {
+        "项目":"分子解构 液体",
+        "配方类型": "molecular_deconstruction",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+        "备注": "删除提取机样板，重新手动编写"
+    },
+    {
+        "项目":"流体固化 锭",
+        "配方类型": "fluid_solidifier",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "ingot",
+        "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+        "备注": "这是给分子解构优化样板的，可弄可不弄"
+    },
+    {
+        "项目":"流体固化 齿轮",
+        "配方类型": "fluid_solidifier",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "gtceu:gear_casting_mold",
+        "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+        "备注": "同上"
+    },
+    {
+        "项目":"流体固化 小齿轮",
+        "配方类型": "fluid_solidifier",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "gtceu:small_gear_casting_mold",
+        "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+        "备注": "同上"
+    },
+    {
+        "项目":"流体固化 转子",
+        "配方类型": "fluid_solidifier",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "gtceu:rotor_casting_mold",
+        "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+        "备注": "同上"
+    },
+    {
+        "项目":"流体固化 板",
+        "配方类型": "fluid_solidifier",
+        "编程电路": "0号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "gtceu:plate_casting_mold",
+        "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+        "备注": "同上"
+    },
+    {
+        "项目":"星焰跃迁 等离子体",
+        "配方类型": "stellar_lgnition",
+        "编程电路": "1号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"混沌炼金 液体",
+        "配方类型": "chaotic_alchemy",
+        "编程电路": "1-21号",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": "删除合金冶炼样板,，反熵冷凝所有样板"
+    },
+    {
+        "项目":"搅拌机 粉",
+        "配方类型": "mixer",
+        "编程电路": "0-5号",
+        "输入白名单": "dust",
+        "输入黑名单": "",
+        "输出白名单": "dust",
+        "输出黑名单": "",
+        "备注": "0号电路有些，无用样板？请自己核对"
+    },
+    {
+        "项目":"下面两个配方仅作为补充 ",
+        "配方类型": "",
+        "编程电路": "",
+        "输入白名单": "",
+        "输入黑名单": "",
+        "输出白名单": "",
+        "输出黑名单": "",
+        "备注": ""
+    },
+    {
+        "项目":"电力高炉 热锭",
+        "配方类型": "electric_blast_furnace",
+        "编程电路": "1-2号",
+        "输入白名单": "dust",
+        "输入黑名单": "",
+        "输出白名单": "ingot",
+        "输出黑名单": "",
+        "备注": "仅适合前期或者懒人玩家使用，因包含后期配方，我个人是不建议使用。1号无保护，2号有保护气"
+    },
+    {
+        "项目":"真空冷冻机 锭",
+        "配方类型": "vacuum_freezer",
+        "编程电路": "0号",
+        "输入白名单": "hot",
+        "输入黑名单": "",
+        "输出白名单": "ingot",
+        "输出黑名单": "",
+        "备注": "仅适合前期或者懒人玩家使用，因包含后期配方，我个人是不建议使用。"
+    }
+]

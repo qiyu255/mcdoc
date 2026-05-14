@@ -1,0 +1,23 @@
+Item.of('gtceu:neutronium_saw', '{DisallowContainerItem:0b,GT.Behaviours:{HarvestIce:1b,RelocateMinedBlocks:1b},GT.Tool:{AttackDamage:99.0f,AttackSpeed:-2.1f,Damage:0,Enchantability:33,HarvestLevel:6,LastCraftingUse:-1559790267,MaxDamage:65534},HideFlags:2,Unbreakable:1b}')
+Item.of('gtceu:neutronium_saw', '{DisallowContainerItem:0b,GT.Behaviours:{HarvestIce:1b,RelocateMinedBlocks:1b},GT.Tool:{AttackDamage:99.0f,AttackSpeed:-2.1f,Damage:0,Enchantability:33,HarvestLevel:6,LastCraftingUse:-1493888207,MaxDamage:65534},HideFlags:2,Unbreakable:1b}')
+
+forge:hot_ingots|forge:molten
+forge:liquids
+forge:gases
+
+forge:raw_materials|forge:crushed_ores|forge:purified_ores|forge:refined_ores
+
+forge:raw_materials
+forge:crushed_ores
+forge:purified_ores
+forge:refined_ores
+
+'#forge:er_lu_oxides_solution'
+
+'#forge:plasmas'
+
+forge:raw_materials|forge:water
+'#forge:raw_materials/electrotine'
+'#forge:raw_materials/electrotine'
+'#forge:raw_materials/ilmenite'
+/setblock -81892 64 245794 expatternprovider:ex_drive[facing=north,spin=0]

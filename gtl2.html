@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>格式化数据展示 - Nord Theme</title>
+    <style>
+        /* --- Nord Theme Color Palette --- */
+        :root {
+            --nord0: #2e3440;
+            /* Background */
+            --nord1: #3b4252;
+            /* Card BG / Selection */
+            --nord2: #434c5e;
+            /* Borders / Highlights */
+            --nord3: #4c566a;
+            /* Comments */
+            --nord4: #d8dee9;
+            /* Foreground */
+            --nord5: #e5e9f0;
+            /* Light Foreground */
+            --nord6: #eceff4;
+            /* Bold Foreground */
+            --nord7: #8fbcbb;
+            /* Cyan - Primary Accent */
+            --nord8: #88c0d0;
+            /* Ice - Secondary Accent */
+            --nord9: #81a1c1;
+            /* Blue */
+            --nord10: #5e81ac;
+            /* Dark Blue */
+            --nord11: #bf616a;
+            /* Red */
+            --nord12: #d08770;
+            /* Orange */
+            --nord13: #ebcb8b;
+            /* Yellow */
+            --nord14: #a3be8c;
+            /* Green */
+            --nord15: #b48ead;
+            /* Purple */
+
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--nord0);
+            color: var(--nord4);
+            font-family: var(--font-main);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--nord2);
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            color: var(--nord8);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Grid Layout --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        /* --- Card Style --- */
+        .card {
+            background-color: var(--nord1);
+            border: 1px solid var(--nord2);
+            border-radius: 6px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover {
+            /* transform: translateY(-2px); */
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+            border-color: var(--nord9);
+        }
+
+        /* --- Header Section (Project & Note) --- */
+        .card-header {
+            margin-bottom: 15px;
+            border-bottom: 1px dashed var(--nord2);
+            padding-bottom: 10px;
+        }
+
+        .project-title {
+            color: var(--nord7);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .note-text {
+            color: var(--nord4);
+            font-size: 0.9rem;
+            display: block;
+            min-height: 1.2em;
+            /* Keep height even if empty */
+        }
+
+        /* --- Data Fields (Read-only Textarea style) --- */
+        .field-group {
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .field-label {
+            font-size: 0.75rem;
+            color: var(--nord9);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            display: flex;
+            font-weight: 600;
+        }
+
+        .copy-ok>.field-label::after {
+            content: "复制成功";
+            text-align: right;
+            display: block;
+            flex-grow: 1;
+            color: var(--nord7);
+        }
+
+        .copy-err>.field-label::after {
+            content: "复制失败";
+            text-align: right;
+            display: block;
+            flex-grow: 1;
+            color: var(--nord11);
+        }
+
+        /* --- Adaptive Textarea --- */
+        .value-box {
+            width: 100%;
+            background-color: var(--nord0);
+            border: 1px solid var(--nord2);
+            border-radius: 4px;
+            padding: 8px 10px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--nord6);
+            resize: none;
+            /* Disable manual resize */
+            overflow: hidden;
+            /* Hide scrollbar when height matches content */
+            outline: none;
+            cursor: text;
+            line-height: 1.4;
+            transition: border-color 0.2s, background-color 0.2s;
+
+            /* Important for wrapping long strings like item IDs */
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        /* Focus/Copy Active State */
+        .value-box:focus {
+            border-color: var(--nord7);
+            /* background-color: #353b49; */
+            /* Slightly lighter nord0 */
+            /* box-shadow: 0 0 0 2px rgba(143, 188, 187, 0.2); */
+        }
+
+        /* Placeholder style for empty fields */
+        .value-box:placeholder-shown {
+            color: var(--nord3);
+            font-style: italic;
+        }
+
+        .value-box-old {
+            width: 100%;
+            background-color: var(--nord0);
+            /* Slightly darker than card */
+            border: 1px solid var(--nord2);
+            border-radius: 4px;
+            padding: 8px 10px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--nord6);
+            white-space: pre-wrap;
+            /* Preserve whitespace but wrap long lines */
+            word-break: break-all;
+            /* Break very long words (like IDs) */
+            resize: none;
+            /* Disable resize handle */
+            outline: none;
+            /* cursor: default; */
+            user-select: text;
+            overflow-x: auto;
+            /* Scroll horizontally if needed inside box */
+        }
+
+        /* Highlight specific keywords in blacklists/whitelists if needed via JS, 
+           but keeping it simple raw text for now as requested */
+
+        /* Empty state styling */
+        .value-box:empty::before {
+            content: "N/A";
+            color: var(--nord3);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>配方配置列表</h1>
+        </header>
+        <!-- 数据容器 -->
+        <div id="app" class="grid">
+            <!-- 卡片将通过 JS 插入这里 -->
+        </div>
+
+    </div>
+
+    <script>
+        // 您的数据源
+        const rawData = [
+            {
+                "项目": "组装机 1",
+                "配方类型": "assembler",
+                "电路": "1号",
+                "输入白名单": "",
+                "输入黑名单": "processor control_circuit suprachronal electronic_circuit vacuum_tube circuit_resonatic nand_chip integrated_circuit assembly computer mainframe",
+                "输出白名单": "",
+                "输出黑名单": "regulator fence lamp emitter target_hatch source_hatch conveyor vacuum_tube",
+                "备注": ""
+            },
+            {
+                "项目": "组装机 4",
+                "配方类型": "assembler",
+                "编程电路": "4号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "lamp target_hatch source_hatch crafting_table",
+                "备注": ""
+            },
+            {
+                "项目": "组装机 6",
+                "配方类型": "assembler",
+                "编程电路": "6号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "lamp target_hatch source_hatch door banner fishbig",
+                "备注": ""
+            },
+            {
+                "项目": "组装机 8",
+                "配方类型": "assembler",
+                "编程电路": "8号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "lamp target_hatch source_hatch chest furnace",
+                "备注": ""
+            },
+            {
+                "项目": "组装机 能源仓",
+                "配方类型": "assembler",
+                "编程电路": "0号",
+                "输入白名单": "energy_input_hatch",
+                "输入黑名单": "",
+                "输出白名单": "energy_input_hatch substation_input_hatch",
+                "输出黑名单": "net wireless",
+                "备注": ""
+            },
+            {
+                "项目": "压模器 转子",
+                "配方类型": "extruder",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:rotor_extruder_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "压模器 螺栓",
+                "配方类型": "extruder",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:bolt_extruder_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "压模器 小型齿轮",
+                "配方类型": "extruder",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:small_gear_extruder_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "压模器 齿轮",
+                "配方类型": "extruder",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:gear_extruder_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "压模器 长杆",
+                "配方类型": "extruder",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:long_rod_extruder_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "压模器 环",
+                "配方类型": "extruder",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:ring_extruder_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "压模器 微型管道",
+                "配方类型": "extruder",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:tiny_pipe_extruder_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "压模器 小型管道",
+                "配方类型": "extruder",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:small_pipe_extruder_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "压模器 普通管道",
+                "配方类型": "extruder",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:normal_pipe_extruder_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "压模器 大型管道",
+                "配方类型": "extruder",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:large_pipe_extruder_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "压模器 巨型管道",
+                "配方类型": "extruder",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:huge_pipe_extruder_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "车床 ",
+                "配方类型": "lathe",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "sgjourney gem",
+                "输出白名单": "",
+                "输出黑名单": "bowl stick lens",
+                "备注": ""
+            },
+            {
+                "项目": "卷板机 单板",
+                "配方类型": "bender",
+                "编程电路": "1号",
+                "输入白名单": "ingot",
+                "输入黑名单": "",
+                "输出白名单": "plate",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "卷板机 弹簧",
+                "配方类型": "bender",
+                "编程电路": "1号",
+                "输入白名单": "rod",
+                "输入黑名单": "",
+                "输出白名单": "spring",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "卷板机 双层板",
+                "配方类型": "bender",
+                "编程电路": "2号",
+                "输入白名单": "ingot",
+                "输入黑名单": "",
+                "输出白名单": "double",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "卷板机 致密板",
+                "配方类型": "bender",
+                "编程电路": "9号",
+                "输入白名单": "ingot",
+                "输入黑名单": "",
+                "输出白名单": "dense",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "卷板机 箔",
+                "配方类型": "bender",
+                "编程电路": "10号",
+                "输入白名单": "ingot",
+                "输入黑名单": "",
+                "输出白名单": "foil",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "线材轧机 1X线缆",
+                "配方类型": "wiremill",
+                "编程电路": "1号",
+                "输入白名单": "ingot",
+                "输入黑名单": "",
+                "输出白名单": "single",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "线材轧机 2X线缆",
+                "配方类型": "wiremill",
+                "编程电路": "2号",
+                "输入白名单": "ingot",
+                "输入黑名单": "",
+                "输出白名单": "double",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "线材轧机 4X线缆",
+                "配方类型": "wiremill",
+                "编程电路": "4号",
+                "输入白名单": "ingot",
+                "输入黑名单": "",
+                "输出白名单": "quadruple",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "线材轧机 8X线缆",
+                "配方类型": "wiremill",
+                "编程电路": "8号",
+                "输入白名单": "ingot",
+                "输入黑名单": "",
+                "输出白名单": "octal",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "线材轧机 16X线缆",
+                "配方类型": "wiremill",
+                "编程电路": "16号",
+                "输入白名单": "ingot",
+                "输入黑名单": "",
+                "输出白名单": "hex",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "线材轧机 细导线",
+                "配方类型": "wiremill",
+                "编程电路": "0号",
+                "输入白名单": "ingot",
+                "输入黑名单": "",
+                "输出白名单": "fine",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "合金冶炼炉 熔融液体",
+                "配方类型": "alloy_blast_smelter",
+                "编程电路": "1-10号",
+                "输入白名单": "←这里1~10是没有保护气的，11~20含有保护气",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": "生成样板前删除所有电炉、搅拌机、电力高炉、冷冻机、提取机中的合金相关样板"
+            },
+            {
+                "项目": "真空冷冻机 锭",
+                "配方类型": "vacuum_freezer",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:ingot_casting_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": "有了合金冶炼炉再用，用之前把所有真空冷冻机的锭样板删除"
+            },
+            {
+                "项目": "反熵冷凝 锭",
+                "配方类型": "antientropy_condensation",
+                "编程电路": "0号",
+                "输入白名单": "gtceu:ingot_casting_mold",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": "删除上面的所有样板"
+            },
+            {
+                "项目": "提取机 锭",
+                "配方类型": "extractor",
+                "编程电路": "0号",
+                "输入白名单": "ingot/dust",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": "ingot,dust。锭和粉二选一"
+            },
+            {
+                "项目": "装配线 ",
+                "配方类型": "assembly_line",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": "注意，只有私活包，且选择紫色药丸的玩家才能使用！！！"
+            },
+            {
+                "项目": "粒子对撞 流体",
+                "配方类型": "super_particle_collider",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "超维度搅拌 ",
+                "配方类型": "dimensionally_transcendent_mixer",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": "部分配方有催化剂，自行修改"
+            },
+            {
+                "项目": "部件装配线 力场发生器",
+                "配方类型": "component_assembly_line",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "field",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "部件装配线 马达",
+                "配方类型": "component_assembly_line",
+                "编程电路": "1号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "motor",
+                "输出黑名单": "",
+                "备注": "不包含LUV以下"
+            },
+            {
+                "项目": "部件装配线 电力活塞",
+                "配方类型": "component_assembly_line",
+                "编程电路": "0号、2号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "piston",
+                "输出黑名单": "",
+                "备注": "0号为LUV以下 可以考虑不写"
+            },
+            {
+                "项目": "部件装配线 电动泵",
+                "配方类型": "component_assembly_line",
+                "编程电路": "3号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "pump",
+                "输出黑名单": "",
+                "备注": "不包含LUV以下"
+            },
+            {
+                "项目": "部件装配线 机械臂",
+                "配方类型": "component_assembly_line",
+                "编程电路": "0号、4号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "arm",
+                "输出黑名单": "",
+                "备注": "0号为LUV以下 可以考虑不写"
+            },
+            {
+                "项目": "部件装配线 传送带",
+                "配方类型": "component_assembly_line",
+                "编程电路": "5号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "module",
+                "输出黑名单": "",
+                "备注": "不包含LUV以下"
+            },
+            {
+                "项目": "部件装配线 发射器",
+                "配方类型": "component_assembly_line",
+                "编程电路": "0号、6号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "emitter",
+                "输出黑名单": "",
+                "备注": "0号为LUV以下 可以考虑不写"
+            },
+            {
+                "项目": "部件装配线 传感器",
+                "配方类型": "component_assembly_line",
+                "编程电路": "0号、7号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "sensor",
+                "输出黑名单": "",
+                "备注": "0号为LUV以下 可以考虑不写"
+            },
+            {
+                "项目": "太空组装 ",
+                "配方类型": "assembler_module",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "超时空装配线 超时空",
+                "配方类型": "suprachronal_assembly_line",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "suprachronal fishbig module",
+                "备注": "没有超时空电路，鱼大部件，撕裂模块，等配方"
+            },
+            {
+                "项目": "分子解构 液体",
+                "配方类型": "molecular_deconstruction",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+                "备注": "删除提取机样板，重新手动编写"
+            },
+            {
+                "项目": "流体固化 锭",
+                "配方类型": "fluid_solidifier",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "ingot",
+                "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+                "备注": "这是给分子解构优化样板的，可弄可不弄"
+            },
+            {
+                "项目": "流体固化 齿轮",
+                "配方类型": "fluid_solidifier",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "gtceu:gear_casting_mold",
+                "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+                "备注": "同上"
+            },
+            {
+                "项目": "流体固化 小齿轮",
+                "配方类型": "fluid_solidifier",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "gtceu:small_gear_casting_mold",
+                "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+                "备注": "同上"
+            },
+            {
+                "项目": "流体固化 转子",
+                "配方类型": "fluid_solidifier",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "gtceu:rotor_casting_mold",
+                "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+                "备注": "同上"
+            },
+            {
+                "项目": "流体固化 板",
+                "配方类型": "fluid_solidifier",
+                "编程电路": "0号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "gtceu:plate_casting_mold",
+                "输出黑名单": "radox ice polyetheretherketone polyvinyl_butyral fullerene_polymer_matrix_pulp sodium_fluorosilicate polyethylene carbon_nanotubes polybenzimidazole wax kevlar polycaprolactam zylon reinforced_epoxy_resin echo_shard polytetrafluoroethylene quantumchromodynamically_confined_matter",
+                "备注": "同上"
+            },
+            {
+                "项目": "星焰跃迁 等离子体",
+                "配方类型": "stellar_lgnition",
+                "编程电路": "1号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "混沌炼金 液体",
+                "配方类型": "chaotic_alchemy",
+                "编程电路": "1-21号",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": "删除合金冶炼样板,，反熵冷凝所有样板"
+            },
+            {
+                "项目": "搅拌机 粉",
+                "配方类型": "mixer",
+                "编程电路": "0-5号",
+                "输入白名单": "dust",
+                "输入黑名单": "",
+                "输出白名单": "dust",
+                "输出黑名单": "",
+                "备注": "0号电路有些，无用样板？请自己核对"
+            },
+            {
+                "项目": "下面两个配方仅作为补充 ",
+                "配方类型": "",
+                "编程电路": "",
+                "输入白名单": "",
+                "输入黑名单": "",
+                "输出白名单": "",
+                "输出黑名单": "",
+                "备注": ""
+            },
+            {
+                "项目": "电力高炉 热锭",
+                "配方类型": "electric_blast_furnace",
+                "编程电路": "1-2号",
+                "输入白名单": "dust",
+                "输入黑名单": "",
+                "输出白名单": "ingot",
+                "输出黑名单": "",
+                "备注": "仅适合前期或者懒人玩家使用，因包含后期配方，我个人是不建议使用。1号无保护，2号有保护气"
+            },
+            {
+                "项目": "真空冷冻机 锭",
+                "配方类型": "vacuum_freezer",
+                "编程电路": "0号",
+                "输入白名单": "hot",
+                "输入黑名单": "",
+                "输出白名单": "ingot",
+                "输出黑名单": "",
+                "备注": "仅适合前期或者懒人玩家使用，因包含后期配方，我个人是不建议使用。"
+            }
+        ];
+
+        /**
+         * 自动调整 Textarea 高度
+         * 重置高度以获取正确的 scrollHeight，然后设置为内容高度
+         */
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = (textarea.scrollHeight) + 'px';
+
+            // 如果内容很少，设置一个最小高度以保持美观
+            if (textarea.scrollHeight < 35) {
+                textarea.style.height = '35px';
+            }
+        }
+
+        function copy(textareaElement, callback) {
+            textareaElement.select();
+            if (document.execCommand && document.execCommand('copy')) {
+                callback(true)
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(textareaElement.value)
+                    .then(() => { callback(true) })
+                    .catch((err) => {
+                        callback(false)
+                        console.error(err);
+                    })
+            } else (
+                callback(false)
+            )
+        }
+
+        function handleCopyClick(event) {
+            let container = event.target.parentElement
+            copy(event.target, ok => {
+                cls = ok ? 'copy-ok' : 'copy-err'
+                console.log(ok);
+                container.classList.add(cls)
+                setTimeout(() => { container.classList.remove(cls) }, 1000)
+            })
+        }
+
+        function renderData(data) {
+            const container = document.getElementById('app');
+            let htmlContent = '';
+
+            data.forEach(item => {
+                // 辅助函数：生成字段 HTML
+                const createField = (label, value) => {
+                    return `
+                    <div class="field-group">
+                        <div class="field-label"><span>${label}</span></div>
+                        <textarea class="value-box" readonly name="no" placeholder="N/A" rows="1">${value || ''}</textarea>
+                    </div>
+                `;
+                };
+
+                htmlContent += `
+                <article class="card">
+                    <div class="card-header">
+                        <div class="project-title">${item["项目"]}</div>
+                        <div class="note-text">${item["备注"] || ''}</div>
+                    </div>
+                    
+                    <div class="card-body">
+                        ${createField('配方类型', item["配方类型"])}
+                        ${createField('电路', item["电路"])}
+                        ${createField('输入白名单', item["输入白名单"])}
+                        ${createField('输入黑名单', item["输入黑名单"])}
+                        ${createField('输出白名单', item["输出白名单"])}
+                        ${createField('输出黑名单', item["输出黑名单"])}
+                    </div>
+                </article>
+            `;
+            });
+
+            container.innerHTML = htmlContent;
+
+            // --- 初始化逻辑 ---
+            const textareas = document.querySelectorAll('.value-box')
+
+            textareas.forEach(textarea => {
+                // 1. 初始高度调整
+                autoResize(textarea);
+
+                // 2. 绑定点击复制事件
+                if (textarea.value) {
+                    textarea.addEventListener('click', handleCopyClick);
+                }
+
+                // 3. 防止移动端双击缩放导致的光标乱跳，同时保持点击选择体验
+                textarea.addEventListener('focus', () => {
+                    // 可选：如果希望每次点击都重新全选，可以在这里再次调用 select()
+                    // 但 click 事件中已经调用了，这里主要为了兼容某些浏览器的 focus 行为
+                });
+            });
+
+            // 监听窗口大小变化，重新调整高度（防止列宽变化导致换行，高度不匹配）
+            window.addEventListener('resize', () => {
+                textareas.forEach(autoResize);
+            });
+        }
+
+        // 执行渲染
+        document.addEventListener('DOMContentLoaded', () => {
+            renderData(rawData);
+        });
+    </script>
+
+</body>
+
+</html>
